@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>آموزش ایجنتیک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@500;700;800;900&family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     تم کلی: «دفترچهٔ آزمایشگاه عامل»
+     کاغذ نقطه‌ای + جوهر سرمه‌ای + یک رنگ اختصاصی برای هر فصل
+     عنوان‌ها: استعداد | متن: وزیرمتن | کد: IBM Plex Mono
+     ============================================================ */
+  :root{
+    --bg:#edf2fa; --paper:#ffffff; --ink:#14213d; --muted:#55678a;
+    --line:#d7e2f2; --soft:#e8effc; --dot:#c9d8f0;
+    --blue:#2f6fed; --sky:#7db4ff; --teal:#0b9380; --coral:#e85a33;
+    --amber:#c97e00; --violet:#7c5cff; --pink:#d6417a; --green:#27965a;
+    --code-bg:#101c33; --code-ink:#d7e6ff;
+    --shadow:0 12px 32px rgba(31,64,140,.10);
+    --font-head:"Estedad","Vazirmatn",Tahoma,sans-serif;
+    --font-body:"Vazirmatn",Tahoma,system-ui,sans-serif;
+    --font-code:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1322; --paper:#131f38; --ink:#eaf1ff; --muted:#a7b8d6;
+      --line:#26365a; --soft:#1a2a4a; --dot:#22345a;
+      --blue:#6ea8ff; --sky:#9cc4ff; --teal:#2fd3b8; --coral:#ff9a7d;
+      --amber:#ffc357; --violet:#a68bff; --pink:#ff8ab5; --green:#5fd598;
+      --code-bg:#0a1222; --code-ink:#d7e6ff;
+      --shadow:0 12px 32px rgba(0,0,0,.38);
+    }
+  }
+  /* رنگ اختصاصی هر فصل */
+  .c1{--ch:var(--blue)} .c2{--ch:var(--violet)} .c3{--ch:var(--coral)}
+  .c4{--ch:var(--teal)} .c5{--ch:var(--amber)} .c6{--ch:var(--pink)}
+  .c7{--ch:var(--green)} .cq{--ch:var(--ink)}
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dot) 1.4px, transparent 1.5px);
+    background-size:26px 26px;
+    font-family:var(--font-body); line-height:1.95; font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:var(--font-head)}
+  button{font-family:inherit;min-height:42px;cursor:pointer}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 70px}
+  .en{font-family:var(--font-code);font-size:.86em;direction:ltr;unicode-bidi:isolate}
+
+  /* نوار پیشرفت خواندن */
+  #progress{position:fixed;top:0;right:0;height:5px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--violet),var(--blue),var(--teal));transition:width .15s linear}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center;padding:46px 0 24px}
+  .series{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);
+    border-radius:999px;padding:5px 16px;font-weight:700;font-size:14.5px;color:var(--muted)}
+  .series i{width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block}
+  .hero h1{font-size:clamp(32px,6.2vw,52px);line-height:1.4;margin:16px 0 12px;font-weight:900}
+  .hero h1 .hl{color:var(--blue)}
+  .hero h1 .hl2{color:var(--violet)}
+  .hero p{color:var(--muted);margin:0 0 20px;font-size:18px}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .stats span{background:var(--soft);border-radius:12px;padding:4px 14px;font-size:14.5px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;font-weight:700;font-size:16px;font-family:var(--font-head);
+    padding:10px 26px;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:var(--paper);color:var(--blue);border:2px solid var(--line);box-shadow:none}
+  .btn.small{padding:6px 20px;font-size:15px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .hero-art{background:var(--paper);border:1.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:10px}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .orbit{transform-origin:200px 190px;animation:spin 26s linear infinite}
+  .orbit .node{transform-box:fill-box;transform-origin:center;animation:spin-rev 26s linear infinite}
+  .orbit-rev{transform-origin:200px 190px;animation:spin-rev 40s linear infinite}
+  .bob{animation:bob 3.2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spin-rev{to{transform:rotate(-360deg)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* ---------- فهرست چسبان ---------- */
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 30px}
+  .toc a{color:var(--ink);text-decoration:none;background:var(--paper);
+    border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;
+    font-size:15px;font-weight:700;min-height:40px;display:inline-flex;align-items:center;gap:7px}
+  .toc a i{width:9px;height:9px;border-radius:50%;background:var(--ch,var(--blue));flex:0 0 auto}
+  .toc a:hover{border-color:var(--ch,var(--blue))}
+  .toc a.active{background:var(--ch,var(--blue));border-color:var(--ch,var(--blue));color:#fff}
+  .toc a.active i{background:#fff}
+  @media (min-width:761px){
+    .toc{position:sticky;top:12px;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);
+      backdrop-filter:blur(10px);padding:10px;border:1.5px solid var(--line);border-radius:22px}
+  }
+
+  /* ---------- نقشهٔ راه ---------- */
+  .roadmap{background:var(--paper);border:1.5px solid var(--line);border-radius:28px;
+    box-shadow:var(--shadow);padding:28px clamp(18px,4vw,38px);margin:0 0 34px}
+  .roadmap h2{margin:0 0 4px;font-size:clamp(22px,4vw,29px);font-weight:800}
+  .roadmap .sub{color:var(--muted);margin:0 0 8px}
+  .road-progress{font-weight:800;color:var(--blue);margin:0 0 14px}
+  .road{list-style:none;margin:0;padding:0}
+  .road li{position:relative}
+  .road li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:25px;top:58px;bottom:-6px;
+    border-inline-start:3px dotted var(--line)}
+  .road a{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:var(--ink);
+    padding:12px 8px;border-radius:18px}
+  .road a:hover{background:var(--soft)}
+  .road .num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--font-head);font-size:22px;font-weight:900;color:var(--ch);
+    border:3px solid var(--ch);background:var(--paper);position:relative;z-index:1}
+  .road li.done .num{background:var(--ch);color:#fff}
+  .road .t{font-family:var(--font-head);font-weight:800;font-size:18.5px;line-height:1.6}
+  .road .d{color:var(--muted);font-size:15px;line-height:1.8}
+  .road .meta{margin-inline-start:auto;flex:0 0 auto;text-align:left;color:var(--muted);font-size:13.5px;font-weight:700;padding-top:4px}
+  .road li.done .meta{color:var(--ch)}
+
+  /* ---------- فصل‌ها ---------- */
+  .chapter{background:var(--paper);border:1.5px solid var(--line);border-radius:30px;
+    box-shadow:var(--shadow);padding:34px clamp(18px,4.5vw,44px);margin:0 0 36px;scroll-margin-top:96px;
+    position:relative;overflow:hidden}
+  .chapter::before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:var(--ch)}
+  .ch-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);
+    font-size:14px;font-weight:700;margin-bottom:6px}
+  .ch-meta .badge{background:var(--ch);color:#fff;border-radius:999px;padding:2px 14px;font-family:var(--font-head)}
+  .ch-head{display:flex;align-items:flex-start;gap:18px}
+  .ch-num{flex:0 0 auto;font-family:var(--font-head);font-size:clamp(56px,10vw,84px);font-weight:900;
+    line-height:1;color:transparent;-webkit-text-stroke:2.5px var(--ch)}
+  .ch-head h2{margin:8px 0 2px;font-size:clamp(24px,4.6vw,34px);font-weight:900;line-height:1.5}
+  .ch-q{color:var(--muted);margin:0;font-size:16.5px}
+  .ch-q b{color:var(--ch)}
+  .objectives{background:color-mix(in srgb,var(--ch) 8%,var(--paper));border:1.5px dashed color-mix(in srgb,var(--ch) 45%,var(--line));
+    border-radius:18px;padding:14px 20px;margin:22px 0 6px}
+  .objectives b{font-family:var(--font-head)}
+  .objectives ul{margin:6px 0 0;padding:0;list-style:none}
+  .objectives li{padding-inline-start:30px;position:relative;margin:4px 0}
+  .objectives li::before{content:"✓";position:absolute;inset-inline-start:2px;color:var(--ch);font-weight:900}
+  .chapter p{margin:12px 0}
+  .lead{font-size:18.5px}
+  .chapter h3{font-size:21px;font-weight:800;margin:30px 0 4px;display:flex;align-items:center;gap:10px}
+  .chapter h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--ch);flex:0 0 auto;transform:rotate(45deg)}
+  .chapter ul.plain{margin:8px 0;padding-inline-start:22px}
+  .chapter ul.plain li{margin:6px 0}
+  .key{background:color-mix(in srgb,var(--ch) 10%,var(--paper));border-radius:18px;
+    padding:16px 20px;margin:24px 0 4px;font-weight:500}
+  .key b{color:var(--ch)}
+  .key .klabel{font-family:var(--font-head);font-weight:900;color:var(--ch);display:block;margin-bottom:2px}
+  .callout{border-radius:18px;padding:14px 20px;margin:18px 0;border:1.5px solid var(--line)}
+  .callout .clabel{font-family:var(--font-head);font-weight:900;display:block;margin-bottom:2px}
+  .callout.myth{background:color-mix(in srgb,var(--coral) 8%,var(--paper))}
+  .callout.myth .clabel{color:var(--coral)}
+  .callout.example{background:color-mix(in srgb,var(--amber) 10%,var(--paper))}
+  .callout.example .clabel{color:var(--amber)}
+  .callout p{margin:4px 0}
+  .stage{border:2px dashed color-mix(in srgb,var(--ch) 40%,var(--line));border-radius:22px;
+    padding:22px clamp(14px,3vw,24px);margin:22px 0 8px;
+    background:color-mix(in srgb,var(--ch) 5%,transparent)}
+  .stage .slabel{font-family:var(--font-head);font-weight:900;color:var(--ch);margin:0 0 14px;font-size:16px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  .hint{color:var(--muted);font-size:14.5px}
+  .terms{margin:26px 0 4px}
+  .terms h3{margin-top:0}
+  .terms dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+  .terms .term{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+  .terms dt{font-family:var(--font-head);font-weight:800}
+  .terms dt .en{color:var(--ch);font-weight:600}
+  .terms dd{margin:2px 0 0;color:var(--muted);font-size:15px;line-height:1.85}
+  .done-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;
+    padding-top:20px;border-top:1.5px dashed var(--line)}
+  .done-btn{border:2px solid var(--ch);background:var(--paper);color:var(--ch);border-radius:999px;
+    padding:8px 24px;font-weight:800;font-size:15.5px;font-family:var(--font-head);transition:all .2s ease}
+  .done-btn:hover{background:color-mix(in srgb,var(--ch) 10%,var(--paper))}
+  .done-btn.is-done{background:var(--ch);color:#fff}
+  .next-link{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-weight:700;font-size:15px}
+  .next-link:hover{color:var(--ch)}
+
+  /* اجزای عامل (فصل ۱) */
+  .parts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .part{border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
+  .part b{font-family:var(--font-head);font-size:17px}
+  .part span.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:8px}
+  .part p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  /* طیف خودمختاری */
+  .spectrum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .spec-btn{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;
+    padding:12px 8px;font-weight:800;font-family:var(--font-head);font-size:15.5px;transition:all .2s ease}
+  .spec-btn small{display:block;font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:12.5px}
+  .spec-btn.sel{border-color:var(--ch);background:color-mix(in srgb,var(--ch) 10%,var(--paper))}
+  .spec-bar{height:12px;border-radius:999px;background:var(--soft);margin:16px 0 6px;overflow:hidden}
+  .spec-bar i{display:block;height:100%;border-radius:999px;background:var(--ch);transition:width .5s ease}
+  .spec-desc{min-height:96px}
+  .spec-desc p{margin:6px 0}
+
+  /* مقایسهٔ دو جریان (فصل ۱) */
+  .versus{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--paper)}
+  .panel h4{margin:0 0 12px;font-size:17.5px;font-family:var(--font-head)}
+  .panel h4 .tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 11px;color:#fff;vertical-align:2px;font-family:var(--font-body)}
+  .tag.gray{background:#8a97ad}.tag.blue{background:var(--blue)}
+  .flow{display:flex;flex-direction:column;align-items:stretch}
+  .step{border:2px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;
+    font-weight:700;background:var(--paper);opacity:.45;transition:all .35s ease}
+  .step small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .step.on{opacity:1;border-color:var(--blue);background:var(--soft);transform:scale(1.03)}
+  .step.done{opacity:1;border-color:var(--teal)}
+  .arrow{text-align:center;color:var(--muted);font-size:18px;line-height:1.4}
+
+  /* حلقه (فصل ۲) */
+  .loop-grid{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:center}
+  .loop-grid svg{width:100%;height:auto;display:block}
+  .loop-node circle{fill:var(--paper);stroke:var(--line);stroke-width:3;transition:all .3s ease}
+  .loop-node text{fill:var(--ink);font-weight:800;font-size:19px;font-family:var(--font-head)}
+  .loop-node.on circle{stroke:var(--violet);fill:color-mix(in srgb,var(--violet) 12%,var(--paper))}
+  .trace{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .trace li{border:1.5px solid var(--line);border-radius:14px;padding:9px 14px;background:var(--paper);
+    opacity:.4;transition:all .35s ease;font-size:15.5px}
+  .trace li.on{opacity:1;border-color:var(--violet);background:color-mix(in srgb,var(--violet) 9%,var(--paper))}
+  .trace li.done{opacity:.85}
+  .trace .kind{font-weight:800;font-family:var(--font-head)}
+  .kind.think{color:var(--violet)} .kind.act{color:var(--coral)}
+  .kind.obs{color:var(--teal)} .kind.ans{color:var(--blue)}
+
+  /* ابزارها (فصل ۳) */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tool{border:2px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:18px;padding:14px 10px;font-size:16px;font-weight:700;font-family:var(--font-head);
+    display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .2s ease}
+  .tool svg{width:34px;height:34px}
+  .tool:hover{border-color:var(--sky);transform:translateY(-2px)}
+  .tool.sel{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 8%,var(--paper))}
+  .call{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);
+    border-radius:16px;padding:16px 18px;margin-top:16px;
+    font-family:var(--font-code);font-size:14.5px;line-height:1.85;min-height:118px;overflow-wrap:anywhere}
+  .call .fn{color:#8fd0ff;font-weight:600}
+  .call .str{color:#ffd479}
+  .call .res{color:#7de8c3}
+  .call .cmt{color:#7d90b5}
+  .cursor{display:inline-block;width:9px;height:17px;background:var(--sky);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .schema{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);
+    border-radius:16px;padding:16px 18px;font-family:var(--font-code);font-size:14px;line-height:1.8;
+    overflow-wrap:anywhere;white-space:pre-wrap;margin:14px 0}
+  .schema .k{color:#8fd0ff}.schema .s{color:#ffd479}
+
+  /* بافتار (فصل ۴) */
+  .ctx-bar{display:flex;gap:5px;flex-wrap:wrap;border:2px solid var(--line);border-radius:16px;
+    padding:12px;background:var(--paper);min-height:86px;align-content:flex-start}
+  .tok{border-radius:9px;padding:5px 11px;font-size:13.5px;font-weight:700;color:#fff;animation:pop .35s ease}
+  .tok.sys{background:var(--violet)} .tok.user{background:var(--blue)}
+  .tok.tool{background:var(--coral)} .tok.sum{background:var(--amber);color:#fff}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .meter{height:14px;border-radius:999px;background:var(--soft);overflow:hidden;margin:14px 0 6px}
+  .meter i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--teal),var(--amber),var(--coral));transition:width .5s ease}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .mini{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--paper)}
+  .mini h4{margin:0 0 6px;font-size:18px;font-family:var(--font-head)}
+  .mini p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* برنامه‌ریزی (فصل ۵) */
+  .goal{text-align:center;font-weight:800;font-family:var(--font-head);font-size:17.5px;
+    border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--paper));
+    border-radius:16px;padding:12px 16px}
+  .tasks{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tasks li{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--paper);
+    display:flex;gap:12px;align-items:flex-start;opacity:.35;transition:all .4s ease}
+  .tasks li.on{opacity:1;border-color:var(--amber)}
+  .tasks li.done{opacity:1;border-color:var(--teal)}
+  .tasks .box{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);
+    display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;margin-top:3px;transition:all .3s ease}
+  .tasks li.done .box{background:var(--teal);border-color:var(--teal)}
+  .tasks b{display:block;font-family:var(--font-head)}
+  .tasks small{color:var(--muted);line-height:1.7;display:block}
+
+  /* چندعاملی (فصل ۶) */
+  .multi svg{width:100%;height:auto;display:block}
+  .agent-box{fill:var(--paper);stroke:var(--line);stroke-width:2.5}
+  .agent-name{fill:var(--ink);font-weight:800;font-size:17px;font-family:var(--font-head)}
+  .agent-role{fill:var(--muted);font-size:13px;font-family:var(--font-body)}
+  .wire{stroke:var(--sky);stroke-width:2.5;stroke-dasharray:6 6;fill:none}
+  .paused .dot{display:none}
+  .patterns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .pattern{border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
+  .pattern b{font-family:var(--font-head)}
+  .pattern p{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+  /* تصمیم و سناریو (فصل ۷) */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .dd .col{border-radius:18px;padding:18px;border:1.5px solid var(--line);background:var(--paper)}
+  .dd h4{margin:0 0 10px;font-size:18px;font-family:var(--font-head)}
+  .dd ul{margin:0;padding-inline-start:20px}
+  .dd li{margin:6px 0}
+  .dd .good h4{color:var(--teal)} .dd .bad h4{color:var(--coral)}
+  .scenarios{display:flex;flex-wrap:wrap;gap:10px}
+  .sc-btn{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;
+    padding:8px 20px;font-weight:700;font-size:15px;transition:all .2s ease}
+  .sc-btn.sel{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper))}
+  .verdict{margin-top:16px;border-radius:16px;padding:14px 20px;background:var(--paper);
+    border:1.5px solid var(--line);min-height:84px}
+  .verdict .vlabel{font-family:var(--font-head);font-weight:900;color:var(--green)}
+  .verdict p{margin:4px 0}
+
+  /* آزمونک */
+  .q{border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;background:var(--paper)}
+  .q p{margin:0 0 12px;font-weight:700}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{text-align:right;border:2px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:14px;padding:10px 16px;font-size:16px;transition:all .2s ease}
+  .opt:hover{border-color:var(--sky)}
+  .opt.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent)}
+  .opt.wrong{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+  .q .fb{margin:12px 0 0;font-size:15px;color:var(--muted);display:none}
+  .q .fb.show{display:block}
+  .score{text-align:center;font-size:19px;font-weight:800;font-family:var(--font-head);margin-top:20px;min-height:34px}
+
+  footer{color:var(--muted);text-align:center;font-size:15px;padding:6px 10px 0}
+  footer .next-steps{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;
+    padding:22px clamp(18px,4vw,34px);text-align:right;margin-bottom:22px;box-shadow:var(--shadow)}
+  footer .next-steps h2{margin:0 0 6px;font-size:22px;color:var(--ink)}
+  footer .next-steps ul{margin:8px 0 0;padding-inline-start:22px}
+  footer .next-steps li{margin:6px 0}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:30px}
+    .versus,.two,.dd,.parts,.patterns,.terms dl{grid-template-columns:1fr}
+    .loop-grid{grid-template-columns:1fr}
+    .loop-grid svg{max-width:300px;margin:0 auto}
+    .tools{grid-template-columns:repeat(2,1fr)}
+    .tasks{grid-template-columns:1fr}
+    .spectrum{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:16px}
+    .road .meta{display:none}
+    .next-link{margin-inline-start:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- ======= سرآغاز ======= -->
+  <header class="hero">
+    <div>
+      <span class="series"><i></i>مجموعهٔ تصویری ایجنتیک · ۷ فصل</span>
+      <h1>عامل‌های هوش مصنوعی<br />چطور <span class="hl">فکر می‌کنن</span> و <span class="hl2">کار انجام می‌دن</span>؟</h1>
+      <p>یه راهنمای تصویری و کامل برای فهم «ایجنتیک»؛ هر فصل یه مفهوم اصلی رو از صفر تا کاربرد یاد می‌ده، با شکل‌های متحرکی که خودت اجراشون می‌کنی. بدون فرمول، بدون پیچیدگی.</p>
+      <div class="stats">
+        <span>۷ فصل مستقل</span><span>۷ شکل تعاملی</span><span>حدود ۳۵ دقیقه</span><span>بدون پیش‌نیاز</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn" href="#ch1">از فصل اول شروع کن ↓</a>
+        <a class="btn ghost" href="#roadmap">نقشهٔ راه</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 380" role="img" aria-label="عامل هوش مصنوعی در مرکز و ابزارهای دورش">
+        <circle cx="200" cy="190" r="128" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 8"/>
+        <circle cx="200" cy="190" r="88" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 8"/>
+        <g class="orbit-rev">
+          <circle cx="200" cy="102" r="7" fill="var(--amber)"/>
+          <circle cx="276" cy="234" r="7" fill="var(--teal)"/>
+          <circle cx="124" cy="234" r="7" fill="var(--violet)"/>
+        </g>
+        <g class="orbit">
+          <g class="node">
+            <circle cx="200" cy="62" r="27" fill="var(--soft)" stroke="var(--blue)" stroke-width="2.5"/>
+            <text x="200" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">فکر</text>
+          </g>
+          <g class="node">
+            <circle cx="311" cy="254" r="27" fill="var(--soft)" stroke="var(--coral)" stroke-width="2.5"/>
+            <text x="311" y="261" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">ابزار</text>
+          </g>
+          <g class="node">
+            <circle cx="89" cy="254" r="27" fill="var(--soft)" stroke="var(--teal)" stroke-width="2.5"/>
+            <text x="89" y="261" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">حافظه</text>
+          </g>
+        </g>
+        <g class="bob">
+          <rect x="148" y="140" width="104" height="92" rx="30" fill="var(--blue)"/>
+          <rect x="186" y="112" width="28" height="34" rx="14" fill="var(--blue)"/>
+          <circle cx="200" cy="106" r="11" fill="var(--amber)"/>
+          <circle cx="178" cy="178" r="10" fill="#fff"/>
+          <circle cx="222" cy="178" r="10" fill="#fff"/>
+          <circle cx="178" cy="180" r="4.5" fill="var(--ink)"/>
+          <circle cx="222" cy="180" r="4.5" fill="var(--ink)"/>
+          <path d="M182 204 Q200 218 218 204" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="158" cy="198" r="7" fill="var(--coral)" opacity=".75"/>
+          <circle cx="242" cy="198" r="7" fill="var(--coral)" opacity=".75"/>
+        </g>
+        <text x="200" y="268" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">عامل (Agent)</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="فهرست فصل‌ها">
+    <a class="c1" href="#ch1"><i></i>۱. عامل یعنی چی؟</a>
+    <a class="c2" href="#ch2"><i></i>۲. حلقهٔ فکر و عمل</a>
+    <a class="c3" href="#ch3"><i></i>۳. ابزارها</a>
+    <a class="c4" href="#ch4"><i></i>۴. حافظه و بافتار</a>
+    <a class="c5" href="#ch5"><i></i>۵. برنامه‌ریزی</a>
+    <a class="c6" href="#ch6"><i></i>۶. چندعاملی</a>
+    <a class="c7" href="#ch7"><i></i>۷. کی عامل، کی نه؟</a>
+    <a class="cq" href="#quiz"><i></i>آزمونک</a>
+  </nav>
+
+  <!-- ======= نقشهٔ راه ======= -->
+  <section class="roadmap" id="roadmap">
+    <h2>نقشهٔ راه یادگیری</h2>
+    <p class="sub">هر فصل یه واحد مستقل و کامله؛ به ترتیب بخون، یا مستقیم برو سراغ مفهومی که لازم داری. وقتی فصلی رو تموم کردی، دکمهٔ «تمامش کردم» تهش رو بزن تا اینجا علامت بخوره.</p>
+    <p class="road-progress" id="road-progress">هنوز فصلی تمام نشده؛ از فصل اول شروع کن.</p>
+    <ol class="road" id="road">
+      <li class="c1" data-ch="ch1"><a href="#ch1"><span class="num">۱</span><span><span class="t">عامل یعنی چی؟</span><br /><span class="d">مدل زبانی، چهار جزء عامل و طیف خودمختاری</span></span><span class="meta">۵ دقیقه</span></a></li>
+      <li class="c2" data-ch="ch2"><a href="#ch2"><span class="num">۲</span><span><span class="t">حلقهٔ فکر و عمل</span><br /><span class="d">الگوی ReAct، شرط توقف و اصلاح خطا وسط راه</span></span><span class="meta">۵ دقیقه</span></a></li>
+      <li class="c3" data-ch="ch3"><a href="#ch3"><span class="num">۳</span><span><span class="t">ابزارها: دست‌های عامل</span><br /><span class="d">فراخوانی تابع، شِمای ابزار و استاندارد MCP</span></span><span class="meta">۵ دقیقه</span></a></li>
+      <li class="c4" data-ch="ch4"><a href="#ch4"><span class="num">۴</span><span><span class="t">حافظه و پنجرهٔ بافتار</span><br /><span class="d">توکن، مهندسی بافتار، حافظهٔ بلندمدت و RAG</span></span><span class="meta">۶ دقیقه</span></a></li>
+      <li class="c5" data-ch="ch5"><a href="#ch5"><span class="num">۵</span><span><span class="t">برنامه‌ریزی و بازاندیشی</span><br /><span class="d">شکستن هدف، دو سبک برنامه‌ریزی و نقد خود</span></span><span class="meta">۵ دقیقه</span></a></li>
+      <li class="c6" data-ch="ch6"><a href="#ch6"><span class="num">۶</span><span><span class="t">چندعاملی: تیمی از عامل‌ها</span><br /><span class="d">الگوهای همکاری و هزینهٔ هماهنگی</span></span><span class="meta">۵ دقیقه</span></a></li>
+      <li class="c7" data-ch="ch7"><a href="#ch7"><span class="num">۷</span><span><span class="t">کی عامل، کی نه؟</span><br /><span class="d">گردش‌کار یا عامل، حفاظ‌های ایمنی و ارزیابی</span></span><span class="meta">۶ دقیقه</span></a></li>
+    </ol>
+  </section>
+
+  <!-- ======= فصل ۱ ======= -->
+  <section class="chapter c1" id="ch1">
+    <div class="ch-meta"><span class="badge">فصل ۱ از ۷</span><span>حدود ۵ دقیقه</span><span>·</span><span>شروع از صفر</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۱</div>
+      <div>
+        <h2>عامل یعنی چی؟</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> فرق یه چت‌بات معمولی با یه «عامل» دقیقاً چیه؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>بگی مدل زبانی تنهایی چه کاری می‌کنه و چه کاری نمی‌کنه؛</li>
+        <li>چهار جزء سازندهٔ هر عامل رو نام ببری؛</li>
+        <li>جای هر سیستم هوش مصنوعی رو روی طیف خودمختاری پیدا کنی.</li>
+      </ul>
+    </div>
+
+    <p class="lead">مدل زبانی (مثل ChatGPT) به‌تنهایی فقط <b>متن تولید می‌کنه</b>: سؤال می‌پرسی، جواب می‌ده، تمام. اما «عامل» همون مدل زبانیه که دورش یه سیستم ساختیم تا بتونه <b>هدف بگیره، قدم برداره، نتیجه رو ببینه و ادامه بده</b> تا کار تموم بشه.</p>
+
+    <h3>مدل زبانی تنهایی چیه؟</h3>
+    <p>مدل زبانی بزرگ (<span class="en">LLM</span>) روی حجم عظیمی از متن آموزش دیده و کار اصلیش یه چیزه: <b>حدس‌زدن تکهٔ بعدی متن</b>. همین حدس‌زدنِ خیلی خوبه که باعث می‌شه جواب سؤال بده، متن بنویسه و حتی کد تولید کنه.</p>
+    <p>ولی سه محدودیت ذاتی داره: دانشش تا یه تاریخ مشخصه و از اتفاق‌های تازه خبر نداره؛ به دنیای بیرون دسترسی نداره (نه اینترنت می‌بینه، نه فایل تو رو)؛ و هر بار فقط یه جواب تولید می‌کنه و بعدش «خوابش می‌بره» — خودش قدم بعدی رو برنمی‌داره.</p>
+
+    <h3>پس عامل از چی ساخته شده؟</h3>
+    <p>عامل یه مدل تازه نیست؛ یه <b>سیستم دور مدله</b>. چهار جزء اصلی داره:</p>
+    <div class="parts">
+      <div class="part"><span class="dot" style="background:var(--blue)"></span><b>مغز: مدل زبانی</b><p>فکر می‌کنه، تصمیم می‌گیره قدم بعدی چیه و متن تولید می‌کنه.</p></div>
+      <div class="part"><span class="dot" style="background:var(--violet)"></span><b>حلقه: فکر و عمل</b><p>مدل رو بارها صدا می‌زنه تا کار تموم بشه، نه فقط یک بار. (فصل ۲)</p></div>
+      <div class="part"><span class="dot" style="background:var(--coral)"></span><b>دست‌ها: ابزارها</b><p>جستجو، ماشین‌حساب، اجرای کد، تقویم… چیزهایی که مدل باهاشون روی دنیا اثر می‌ذاره. (فصل ۳)</p></div>
+      <div class="part"><span class="dot" style="background:var(--teal)"></span><b>حافظه: بافتار</b><p>هر چیزی که مدل باید «جلوی چشمش» داشته باشه: دستورها، گفتگو و نتیجهٔ ابزارها. (فصل ۴)</p></div>
+    </div>
+    <p>به این چهارتا، یه چیز پنجم هم اضافه کن: <b>محیط</b>؛ یعنی دنیایی که عامل توش عمل می‌کنه — وب‌سایت‌ها، فایل‌ها، پایگاه داده یا حتی یه ربات واقعی. عامل از محیط مشاهده می‌گیره و روی محیط اثر می‌ذاره.</p>
+
+    <div class="stage">
+      <p class="slabel">شکل تعاملی ۱ — یه درخواست، دو رفتار</p>
+      <p style="margin-top:0">«برای سفر فردا به اصفهان آماده‌م کن.» دکمهٔ اجرا رو بزن و تفاوت رو ببین.</p>
+      <div class="versus">
+        <div class="panel">
+          <h4>مدل زبانی تنها <span class="tag gray">فقط جواب می‌ده</span></h4>
+          <div class="flow" id="flow-llm">
+            <div class="step">سؤال کاربر<small>«فردا اصفهان چه هواییه؟»</small></div>
+            <div class="arrow">↓</div>
+            <div class="step">تولید متن<small>بر اساس چیزهایی که قبلاً یاد گرفته</small></div>
+            <div class="arrow">↓</div>
+            <div class="step">پاسخ<small>«اطلاعات به‌روز ندارم…» و پایان</small></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>عامل <span class="tag blue">کار رو انجام می‌ده</span></h4>
+          <div class="flow" id="flow-agent">
+            <div class="step">هدف<small>«برای سفر فردا آماده‌م کن»</small></div>
+            <div class="arrow">↓</div>
+            <div class="step">فکر<small>«اول هوا رو چک کنم، بعد قطار رو»</small></div>
+            <div class="arrow">↓</div>
+            <div class="step">عمل با ابزار<small>هواشناسی + جستجوی قطار</small></div>
+            <div class="arrow">↓</div>
+            <div class="step">مشاهده و ادامه<small>«بارونیه؛ چتر و قطار ساعت ۸»</small></div>
+            <div class="arrow">↓</div>
+            <div class="step">پاسخ نهایی<small>برنامهٔ کامل سفر، آماده‌ست</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn small" id="play-versus" type="button">▶ اجرا کن</button>
+        <span class="hint" id="versus-hint">هر دو طرف هم‌زمان قدم‌به‌قدم جلو می‌رن.</span>
+      </div>
+    </div>
+
+    <h3>طیف خودمختاری: همه‌چیز یا هیچ‌چیز نیست</h3>
+    <p>«عامل بودن» یه کلید روشن/خاموش نیست؛ یه طیفه. هرچه جلوتر می‌ریم، سیستم خودش بیشتر تصمیم می‌گیره <b>قدم بعدی چیه</b> و انسان کمتر مسیر رو از قبل تعیین می‌کنه. روی هر سطح بزن:</p>
+    <div class="stage">
+      <p class="slabel">شکل تعاملی ۲ — طیف خودمختاری</p>
+      <div class="spectrum" id="spectrum"></div>
+      <div class="spec-bar" aria-hidden="true"><i id="spec-fill"></i></div>
+      <div class="hint" id="spec-label"></div>
+      <div class="spec-desc" id="spec-desc" aria-live="polite"></div>
+    </div>
+    <p>نکتهٔ مهم: جلوتر رفتن روی این طیف همیشه بهتر نیست. خودمختاری بیشتر یعنی انعطاف بیشتر، ولی هم‌زمان <b>پیش‌بینی‌پذیری کمتر و هزینهٔ بالاتر</b>. فصل ۷ دقیقاً دربارهٔ همین انتخابه.</p>
+
+    <div class="callout example">
+      <span class="clabel">مثال واقعی</span>
+      <p>دستیار کدنویسی رو در نظر بگیر: بهش می‌گی «این باگ رو درست کن». فایل‌ها رو می‌خونه، تست اجرا می‌کنه، خطا رو می‌بینه، کد رو اصلاح می‌کنه و دوباره تست می‌گیره. این یه عامله — چون مسیر رسیدن به جواب از قبل معلوم نبود و خودش قدم‌ها رو انتخاب کرد.</p>
+    </div>
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«عامل یعنی یه مدل بزرگ‌تر و باهوش‌تر.» نه! مغز عامل می‌تونه دقیقاً همون مدلی باشه که تو چت‌بات استفاده می‌کنی. فرقش <b>سیستم دور مدله</b>: حلقه، ابزار و حافظه. و عامل الزاماً ربات نیست؛ بیشتر عامل‌های امروزی فقط نرم‌افزارن.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>مدل زبانی <span class="en">LLM</span></dt><dd>مدلی که متن تولید می‌کنه؛ مغز عامل.</dd></div>
+        <div class="term"><dt>عامل <span class="en">Agent</span></dt><dd>مدل زبانی + حلقه + ابزار + حافظه، برای انجام‌دادن کار چندمرحله‌ای.</dd></div>
+        <div class="term"><dt>خودمختاری <span class="en">Autonomy</span></dt><dd>اینکه سیستم چقدر خودش قدم بعدی رو انتخاب می‌کنه.</dd></div>
+        <div class="term"><dt>محیط <span class="en">Environment</span></dt><dd>دنیایی که عامل توش عمل می‌کنه و ازش مشاهده می‌گیره.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>عامل = <b>مدل زبانی + حلقه + ابزار + حافظه</b>. مغز همونه؛ فرقش اینه که دست و پا و چشم پیدا کرده و می‌تونه چند قدم پشت سر هم برداره.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch1">تمامش کردم ✓</button>
+      <a class="next-link" href="#ch2">فصل بعد: حلقهٔ فکر و عمل ←</a>
+    </div>
+  </section>
+
+  <!-- ======= فصل ۲ ======= -->
+  <section class="chapter c2" id="ch2">
+    <div class="ch-meta"><span class="badge">فصل ۲ از ۷</span><span>حدود ۵ دقیقه</span><span>·</span><span>قلب هر عامل</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۲</div>
+      <div>
+        <h2>حلقهٔ فکر و عمل</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> عامل قدم‌به‌قدم چطور جلو می‌ره و از کجا می‌فهمه کار تموم شده؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>سه حرکت حلقهٔ ReAct رو توضیح بدی؛</li>
+        <li>بگی حلقه کِی و چطور متوقف می‌شه؛</li>
+        <li>توضیح بدی عامل وسط راه چطور اشتباهش رو اصلاح می‌کنه.</li>
+      </ul>
+    </div>
+
+    <p class="lead">عامل یک‌باره جواب نمی‌ده؛ توی یه حلقه می‌چرخه. هر دور سه حرکت داره: <b>فکر</b> می‌کنه قدم بعدی چیه، <b>عمل</b> می‌کنه (ابزاری رو صدا می‌زنه)، <b>مشاهده</b> می‌کنه چی برگشت — و بر اساس اون دوباره فکر می‌کنه. به این الگوی معروف می‌گن <b>ReAct</b>، ترکیب «استدلال» و «عمل».</p>
+
+    <h3>سه حرکت حلقه، یکی‌یکی</h3>
+    <ul class="plain">
+      <li><b>فکر (Thought):</b> مدل با خودش حرف می‌زنه: «چی می‌دونم؟ چی کم دارم؟ قدم بعدی چیه؟» این فکرها معمولاً به کاربر نشون داده نمی‌شن، ولی مسیر کار رو تعیین می‌کنن.</li>
+      <li><b>عمل (Action):</b> مدل یه ابزار رو با ورودی مشخص صدا می‌زنه؛ مثلاً جستجو، خواندن فایل یا اجرای کد.</li>
+      <li><b>مشاهده (Observation):</b> نتیجهٔ ابزار به مدل برمی‌گرده و به حافظهٔ گفتگو اضافه می‌شه. حالا مدل با اطلاعات تازه دوباره فکر می‌کنه.</li>
+    </ul>
+    <p>قدرت حلقه دقیقاً همین‌جاست: تصمیم هر قدم بر اساس <b>نتیجهٔ واقعی قدم قبلی</b> گرفته می‌شه، نه بر اساس حدس از پیش تعیین‌شده.</p>
+
+    <div class="stage">
+      <p class="slabel">شکل تعاملی — حلقهٔ ReAct در عمل</p>
+      <div class="loop-grid">
+        <svg viewBox="0 0 300 300" role="img" aria-label="حلقهٔ فکر، عمل و مشاهده">
+          <defs><path id="loop-path" d="M150,52 A98,98 0 1,1 149.9,52" fill="none"/></defs>
+          <circle cx="150" cy="150" r="98" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 9"/>
+          <circle r="9" fill="var(--amber)" stroke="#fff" stroke-width="3">
+            <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#loop-path"/></animateMotion>
+          </circle>
+          <g class="loop-node" data-node="think"><circle cx="150" cy="52" r="42"/><text x="150" y="59" text-anchor="middle">فکر</text></g>
+          <g class="loop-node" data-node="act"><circle cx="235" cy="199" r="42"/><text x="235" y="206" text-anchor="middle">عمل</text></g>
+          <g class="loop-node" data-node="obs"><circle cx="65" cy="199" r="42"/><text x="65" y="206" text-anchor="middle">مشاهده</text></g>
+          <text x="150" y="146" text-anchor="middle" font-size="15" fill="var(--muted)" font-weight="700">تا وقتی</text>
+          <text x="150" y="170" text-anchor="middle" font-size="15" fill="var(--muted)" font-weight="700">کار تموم بشه</text>
+        </svg>
+        <div>
+          <p style="margin-top:0"><b>مثال زنده:</b> «فردا تهران بارون میاد؟ چتر ببرم؟»</p>
+          <ol class="trace" id="trace">
+            <li data-node="think"><span class="kind think">فکر:</span> هوای فردا رو نمی‌دونم؛ باید از هواشناسی بپرسم.</li>
+            <li data-node="act"><span class="kind act">عمل:</span> ابزار هواشناسی رو با «تهران، فردا» صدا می‌زنم.</li>
+            <li data-node="obs"><span class="kind obs">مشاهده:</span> جواب برگشت: «احتمال بارش ۸۰٪، دما ۹ درجه».</li>
+            <li data-node="think"><span class="kind think">فکر:</span> بارش زیاده؛ پس جواب روشنه، دیگه ابزاری لازم نیست.</li>
+            <li data-node="ans"><span class="kind ans">پاسخ:</span> آره، فردا بارونیه؛ حتماً چتر ببر ☂</li>
+          </ol>
+          <div class="controls">
+            <button class="btn small" id="play-loop" type="button">▶ اجرای قدم‌به‌قدم</button>
+            <button class="btn small ghost" id="step-loop" type="button">قدم بعدی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>حلقه کِی تموم می‌شه؟</h3>
+    <p>سه راه برای پایان حلقه هست و عامل خوب هر سه رو داره:</p>
+    <ul class="plain">
+      <li><b>پاسخ نهایی:</b> مدل تشخیص می‌ده اطلاعات کافیه و به‌جای صدا زدن ابزار، جواب آخر رو تولید می‌کنه.</li>
+      <li><b>سقف قدم:</b> برنامه از قبل یه حد می‌ذاره (مثلاً حداکثر ۲۰ قدم) تا عامل توی حلقه گیر نکنه و هزینه بی‌نهایت نشه.</li>
+      <li><b>بن‌بست یا خطای جدی:</b> وقتی ادامه‌دادن ممکن نیست، عامل باید صادقانه گزارش بده چی شد و کجا گیر کرد — نه اینکه الکی ادامه بده.</li>
+    </ul>
+
+    <h3>وقتی وسط راه خطا رخ می‌ده</h3>
+    <p>فرض کن عامل فایلی رو می‌خواد بخونه و ابزار برمی‌گردونه: «فایل پیدا نشد». توی سیستم معمولی، کار همین‌جا خراب می‌شد. ولی عامل این خطا رو به‌عنوان <b>مشاهده</b> می‌بینه، فکر می‌کنه «شاید مسیر اشتباهه؛ اول فهرست فایل‌ها رو بگیرم» و مسیر تازه‌ای امتحان می‌کنه. همین <b>خوداصلاحی</b>، مهم‌ترین دلیلیه که حلقه از جواب یک‌باره قوی‌تره.</p>
+
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«عامل همیشه درست فکر می‌کنه و حلقه فقط اجراش می‌کنه.» نه؛ فکرهای مدل هم می‌تونن اشتباه باشن. حلقه جادو نمی‌کنه، فقط به عامل فرصت می‌ده <b>نتیجهٔ اشتباهش رو ببینه و برگرده</b>. برای همین سقف قدم و نظارت، جزئی از طراحی خوبن، نه تزئینات.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>الگوی ReAct</dt><dd>چرخهٔ فکر ← عمل ← مشاهده تا رسیدن به پاسخ.</dd></div>
+        <div class="term"><dt>مشاهده <span class="en">Observation</span></dt><dd>نتیجه‌ای که از ابزار یا محیط به مدل برمی‌گرده.</dd></div>
+        <div class="term"><dt>قدم <span class="en">Step</span></dt><dd>یه دور کامل حلقه؛ هزینه و زمان عامل با تعداد قدم‌ها بالا می‌ره.</dd></div>
+        <div class="term"><dt>شرط توقف <span class="en">Stopping Condition</span></dt><dd>قانونی که می‌گه حلقه کِی باید تموم بشه.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>حلقه یعنی عامل وسط راه <b>اشتباهش رو می‌بینه و اصلاح می‌کنه</b>؛ مثل آدمی که راه رو می‌ره، نگاه می‌کنه و مسیرش رو تنظیم می‌کنه — نه کسی که چشم‌بسته یه جواب می‌ده.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch2">تمامش کردم ✓</button>
+      <a class="next-link" href="#ch3">فصل بعد: ابزارها ←</a>
+    </div>
+  </section>
+
+  <!-- ======= فصل ۳ ======= -->
+  <section class="chapter c3" id="ch3">
+    <div class="ch-meta"><span class="badge">فصل ۳ از ۷</span><span>حدود ۵ دقیقه</span><span>·</span><span>دست‌های عامل</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۳</div>
+      <div>
+        <h2>ابزارها: دست‌های عامل</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> مدل زبانی که فقط متن می‌سازه، چطور کاری رو واقعاً انجام می‌ده؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>توضیح بدی فراخوانی تابع چطور کار می‌کنه؛</li>
+        <li>اجزای یه ابزار خوب رو بشناسی؛</li>
+        <li>فرق ابزار «خواندن» و «عمل‌کردن» و ربطش به ایمنی رو بگی.</li>
+      </ul>
+    </div>
+
+    <p class="lead">مدل زبانی خودش هیچ کاری نمی‌کنه؛ فقط متن می‌سازه. وقتی می‌خواد کاری بکنه، یه <b>درخواست ساخت‌یافته</b> تولید می‌کنه: اسم ابزار و ورودی‌هاش. برنامهٔ دور مدل اون درخواست رو می‌خونه، ابزار واقعی رو اجرا می‌کنه و نتیجه رو به مدل برمی‌گردونه. به این کار می‌گن <b>فراخوانی تابع</b> (<span class="en">Function Calling</span>).</p>
+    <p>پس تقسیم کار اینه: <b>مدل تصمیم می‌گیره</b> «کِی» و «با چه ورودی‌ای»؛ <b>برنامه اجرا می‌کنه</b>. مدل هرگز مستقیم به اینترنت یا فایل‌های تو دست نمی‌زنه.</p>
+
+    <div class="stage">
+      <p class="slabel">شکل تعاملی — روی هر ابزار بزن</p>
+      <div class="tools" id="tools"></div>
+      <div class="call" id="call" aria-live="polite"></div>
+      <p class="hint" style="margin:12px 0 0">متن تیره همون درخواستیه که مدل تولید می‌کنه؛ خط سبز نتیجه‌ایه که برنامه بعد از اجرا به مدل برمی‌گردونه.</p>
+    </div>
+
+    <h3>آناتومی یه ابزار خوب</h3>
+    <p>مدل از کجا می‌فهمه هر ابزار به چه دردی می‌خوره؟ از توضیحی که ما براش نوشتیم. هر ابزار چهار جزء داره:</p>
+    <div class="schema"><span class="k">name</span>: <span class="s">"search_web"</span>
+<span class="k">description</span>: <span class="s">"Search the web for up-to-date information.
+              Use when the answer may have changed recently."</span>
+<span class="k">parameters</span>: {
+  <span class="k">query</span>: { <span class="k">type</span>: <span class="s">"string"</span>, <span class="k">required</span>: true }
+}</div>
+    <ul class="plain">
+      <li><b>اسم روشن:</b> <span class="en">search_web</span> خیلی بهتر از <span class="en">tool_1</span> ـه.</li>
+      <li><b>توضیح دقیق:</b> مهم‌ترین بخش! مدل بر اساس همین توضیح تصمیم می‌گیره کِی صداش بزنه. توضیح مبهم = انتخاب اشتباه.</li>
+      <li><b>شِمای ورودی‌ها</b> (<span class="en">Schema</span>): مشخص می‌کنه چه ورودی‌هایی، با چه نوعی، لازم یا اختیاری‌ان تا درخواست مدل همیشه قالب درست داشته باشه.</li>
+      <li><b>خروجی کوتاه و تمیز:</b> نتیجه برمی‌گرده توی حافظهٔ مدل؛ خروجی شلوغ و طولانی هم هزینه رو بالا می‌بره، هم مدل رو گیج می‌کنه.</li>
+    </ul>
+
+    <h3>ابزار خواندن، ابزار عمل‌کردن</h3>
+    <div class="two">
+      <div class="mini">
+        <h4>ابزارهای خواندن</h4>
+        <p>جستجو، خواندن فایل، گرفتن آب‌وهوا. فقط اطلاعات میارن و چیزی رو عوض نمی‌کنن؛ خطاشون کم‌خطرتره و معمولاً بدون اجازهٔ اضافه اجرا می‌شن.</p>
+      </div>
+      <div class="mini">
+        <h4>ابزارهای عمل‌کردن</h4>
+        <p>ارسال ایمیل، ساخت رویداد، حذف فایل، پرداخت. دنیا رو عوض می‌کنن و بعضی‌هاشون برگشت‌پذیر نیستن؛ این‌ها مجوز و گاهی تأیید انسان می‌خوان. (فصل ۷)</p>
+      </div>
+    </div>
+
+    <h3>MCP: یه پریز استاندارد برای ابزارها</h3>
+    <p>اول‌ها هر برنامه‌ای ابزارها رو به روش خودش به مدل وصل می‌کرد. حالا یه استاندارد مشترک هست به اسم <span class="en">MCP</span> (پروتکل بافتار مدل) که مثل <b>پورت USB-C</b> عمل می‌کنه: یه بار ابزارت رو طبق استاندارد می‌سازی، بعد هر عامل سازگاری می‌تونه ازش استفاده کنه — تقویم، پایگاه داده، فایل‌ها و صدها سرویس دیگه.</p>
+
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«ابزار بیشتر یعنی عامل قوی‌تر.» نه؛ هر ابزار اضافه یه انتخاب اضافه‌ست که مدل ممکنه اشتباه بزنه و توضیح همهٔ ابزارها جا توی حافظه می‌گیره. عامل خوب، <b>کمترین ابزار لازم</b> رو داره، با توضیح‌های دقیق.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>فراخوانی تابع <span class="en">Function Calling</span></dt><dd>درخواست ساخت‌یافتهٔ مدل برای اجرای یه ابزار.</dd></div>
+        <div class="term"><dt>شِما <span class="en">Schema</span></dt><dd>قالب رسمی ورودی‌های ابزار؛ اسم، نوع و الزامی‌بودنشان.</dd></div>
+        <div class="term"><dt>پروتکل MCP</dt><dd>استاندارد مشترک اتصال ابزارها و داده‌ها به عامل‌ها.</dd></div>
+        <div class="term"><dt>مجوز <span class="en">Permission</span></dt><dd>اینکه عامل اجازه داره کدوم ابزار رو، کِی و با چه محدوده‌ای اجرا کنه.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>ابزار خوب سه ویژگی داره: <b>اسم و توضیح روشن</b>، <b>ورودی‌های مشخص</b> و <b>خروجی کوتاه و تمیز</b>. مدل تصمیم می‌گیره؛ برنامه اجرا می‌کنه.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch3">تمامش کردم ✓</button>
+      <a class="next-link" href="#ch4">فصل بعد: حافظه و بافتار ←</a>
+    </div>
+  </section>
+
+  <!-- ======= فصل ۴ ======= -->
+  <section class="chapter c4" id="ch4">
+    <div class="ch-meta"><span class="badge">فصل ۴ از ۷</span><span>حدود ۶ دقیقه</span><span>·</span><span>مهم‌ترین فصل عملی</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۴</div>
+      <div>
+        <h2>حافظه و پنجرهٔ بافتار</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> عامل چطور چیزها رو یادش می‌مونه، و چرا گاهی «فراموش» می‌کنه؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>بگی توکن و پنجرهٔ بافتار چی‌ان؛</li>
+        <li>فرق حافظهٔ کوتاه‌مدت و بلندمدت عامل رو توضیح بدی؛</li>
+        <li>بگی RAG و مهندسی بافتار یعنی چی و چرا مهمن.</li>
+      </ul>
+    </div>
+
+    <p class="lead">مدل زبانی حافظهٔ ذاتی نداره؛ هر بار، همهٔ چیزهایی که باید بدونه رو توی یه متن بهش می‌دیم: دستورها، گفتگو، نتیجهٔ ابزارها. به این متن می‌گن <b>بافتار</b> (<span class="en">Context</span>) و جا شدنش یه سقف داره: <b>پنجرهٔ بافتار</b>.</p>
+
+    <h3>توکن: واحد اندازه‌گیری بافتار</h3>
+    <p>مدل متن رو حرف‌به‌حرف نمی‌خونه؛ اون رو به تکه‌های کوچیکی به اسم <b>توکن</b> می‌شکنه — تقریباً هر توکن یه کلمهٔ کوتاه یا بخشی از یه کلمهٔ بلنده. پنجرهٔ بافتار با توکن سنجیده می‌شه: مثلاً ۱۲۸ هزار توکن یعنی حدود صد هزار کلمه جلوی چشم مدل. هزینهٔ استفاده از مدل هم معمولاً بر اساس همین توکن‌ها حساب می‌شه.</p>
+
+    <h3>توی بافتار چی هست؟</h3>
+    <ul class="plain">
+      <li><b>دستور سیستمی:</b> نقش و قوانین کلی عامل («تو یه دستیار پژوهشی هستی؛ همیشه منبع بیار»). همیشه اول بافتاره.</li>
+      <li><b>تاریخچهٔ گفتگو:</b> پیام‌های کاربر و جواب‌های قبلی مدل.</li>
+      <li><b>نتیجهٔ ابزارها:</b> هر مشاهده‌ای که از حلقهٔ فصل ۲ برگشته.</li>
+      <li><b>اسناد بازیابی‌شده:</b> تکه‌هایی از فایل‌ها و پایگاه داده که برای این سؤال مرتبط تشخیص داده شدن.</li>
+    </ul>
+    <p>پیام بفرست و ببین پنجره چطور پر می‌شه. وقتی پر شد، پیام‌های قدیمی <b>خلاصه</b> می‌شن تا جا باز بشه:</p>
+
+    <div class="stage">
+      <p class="slabel">شکل تعاملی — پرشدن پنجرهٔ بافتار</p>
+      <div class="ctx-bar" id="ctx-bar" aria-live="polite"></div>
+      <div class="meter" aria-hidden="true"><i id="ctx-meter"></i></div>
+      <div class="hint" id="ctx-label">پنجرهٔ بافتار: ۰٪ پر شده</div>
+      <div class="controls">
+        <button class="btn small" id="ctx-add" type="button">＋ پیام جدید بفرست</button>
+        <button class="btn small ghost" id="ctx-reset" type="button">از اول</button>
+      </div>
+    </div>
+
+    <h3>دو جور حافظه</h3>
+    <div class="two">
+      <div class="mini">
+        <h4>حافظهٔ کوتاه‌مدت</h4>
+        <p>همین پنجرهٔ بافتار؛ چیزهایی که توی همین گفتگو اتفاق افتاده. گفتگو که تموم بشه، پاک می‌شه و مدل هیچی ازش یادش نمی‌مونه.</p>
+      </div>
+      <div class="mini">
+        <h4>حافظهٔ بلندمدت</h4>
+        <p>اطلاعات مهم بیرون از مدل ذخیره می‌شن (توی فایل یا پایگاه داده) و هر وقت لازم شد، تکهٔ مرتبطش برگردونده می‌شه توی بافتار. مثل دفترچهٔ یادداشت کنار دست عامل.</p>
+      </div>
+    </div>
+
+    <h3>RAG: دفترچه رو ورق بزن، بعد جواب بده</h3>
+    <p>به اون برگردوندن تکهٔ مرتبط می‌گن <span class="en">RAG</span> (تولیدِ تقویت‌شده با بازیابی). روشش ساده‌ست: اسناد رو از قبل به تکه‌های کوچیک می‌شکنیم و ذخیره می‌کنیم؛ وقتی سؤالی میاد، مرتبط‌ترین تکه‌ها رو پیدا می‌کنیم و می‌ذاریم جلوی چشم مدل تا جوابش رو بر اساس <b>سند واقعی</b> بده، نه حدس. بیشتر «چت با اسناد»ها و دستیارهای سازمانی همین‌طور کار می‌کنن.</p>
+
+    <h3>مهندسی بافتار: هنر انتخاب</h3>
+    <p>چون جا محدوده و هر توکن هزینه داره، سؤال اصلی اینه: <b>چه چیزی، کِی، جلوی چشم مدل باشه؟</b> خلاصه‌کردن گفتگوی قدیمی، انتخاب سند مرتبط، کوتاه‌کردن خروجی ابزارها و ترتیب درست چیدن اطلاعات، همه جزئی از این هنره. حتی جای اطلاعات هم مهمه: مدل‌ها معمولاً اول و آخر بافتار رو بهتر از وسطش «می‌بینن».</p>
+
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«پنجرهٔ بزرگ‌تر یعنی حافظهٔ بی‌نهایت و جواب بهتر.» نه؛ بافتار شلوغ مدل رو حواس‌پرت می‌کنه و هزینه رو بالا می‌بره. یه بافتار <b>تمیز و مرتبط</b> تقریباً همیشه از یه بافتار عظیم و شلوغ بهتر جواب می‌ده.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>توکن <span class="en">Token</span></dt><dd>تکهٔ کوچیک متن؛ واحد اندازه‌گیری بافتار و هزینه.</dd></div>
+        <div class="term"><dt>پنجرهٔ بافتار <span class="en">Context Window</span></dt><dd>حداکثر متنی که مدل در هر لحظه جلوی چشمش داره.</dd></div>
+        <div class="term"><dt>دستور سیستمی <span class="en">System Prompt</span></dt><dd>نقش و قوانین کلی عامل، در ابتدای بافتار.</dd></div>
+        <div class="term"><dt>بازیابی و RAG</dt><dd>پیداکردن تکه‌های مرتبط از اسناد و گذاشتنشان در بافتار پیش از جواب.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>عامل چیزی رو «یادش» نیست، مگر اینکه توی بافتارش باشه یا از حافظهٔ بیرونی برگردونده بشه. برای همین <b>مهندسی بافتار</b> قلب عملی ساختن عامل خوبه.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch4">تمامش کردم ✓</button>
+      <a class="next-link" href="#ch5">فصل بعد: برنامه‌ریزی ←</a>
+    </div>
+  </section>
+
+  <!-- ======= فصل ۵ ======= -->
+  <section class="chapter c5" id="ch5">
+    <div class="ch-meta"><span class="badge">فصل ۵ از ۷</span><span>حدود ۵ دقیقه</span><span>·</span><span>هدف بزرگ، قدم کوچک</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۵</div>
+      <div>
+        <h2>برنامه‌ریزی و بازاندیشی</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> عامل برای یه کار بزرگ و چندمرحله‌ای چطور نقشه می‌کشه و خودش رو نقد می‌کنه؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>توضیح بدی تجزیهٔ هدف یعنی چی؛</li>
+        <li>دو سبک اصلی برنامه‌ریزی رو با هم مقایسه کنی؛</li>
+        <li>بگی بازاندیشی (نقد خود) چطور کیفیت خروجی رو بالا می‌بره.</li>
+      </ul>
+    </div>
+
+    <p class="lead">حلقهٔ فکر و عمل برای قدم‌های تکی خوبه، ولی برای کار بزرگ کافی نیست. عامل اول هدف رو به <b>زیرکارهای کوچک</b> می‌شکنه — به این می‌گن <b>تجزیه</b> — ترتیب و وابستگی‌هاشون رو مشخص می‌کنه، بعد یکی‌یکی انجامشون می‌ده. هر زیرکار خودش می‌تونه یه حلقهٔ فکر و عمل جدا داشته باشه.</p>
+
+    <div class="stage">
+      <p class="slabel">شکل تعاملی — از هدف تا تحویل</p>
+      <div class="goal">هدف: «یه ارائهٔ ۱۰ دقیقه‌ای دربارهٔ شبکه‌های عصبی گرافی آماده کن»</div>
+      <ul class="tasks" id="tasks">
+        <li><span class="box"></span><span><b>۱. جمع‌کردن منابع</b><small>جستجو و انتخاب چند مقاله و مثال خوب</small></span></li>
+        <li><span class="box"></span><span><b>۲. چیدن ساختار</b><small>مقدمه، ایدهٔ اصلی، مثال، جمع‌بندی</small></span></li>
+        <li><span class="box"></span><span><b>۳. ساختن شکل‌ها</b><small>نمودار گراف و پیام‌رسانی بین گره‌ها</small></span></li>
+        <li><span class="box"></span><span><b>۴. نوشتن متن هر اسلاید</b><small>کوتاه، ساده، با یه مثال ملموس</small></span></li>
+        <li><span class="box"></span><span><b>۵. بازبینی و زمان‌بندی</b><small>خواندن با صدای بلند؛ جا شدن توی ۱۰ دقیقه</small></span></li>
+        <li><span class="box"></span><span><b>۶. تحویل نهایی</b><small>فایل ارائه + یادداشت‌های سخنران</small></span></li>
+      </ul>
+      <div class="controls">
+        <button class="btn small" id="play-plan" type="button">▶ برنامه رو اجرا کن</button>
+        <span class="hint" id="plan-hint">ترتیب مهمه: ساختار قبل از نوشتن، بازبینی قبل از تحویل.</span>
+      </div>
+    </div>
+
+    <h3>دو سبک برنامه‌ریزی</h3>
+    <div class="two">
+      <div class="mini">
+        <h4>برنامه‌ریزی اول، اجرا بعد</h4>
+        <p>نقشهٔ کامل از اول کشیده می‌شه، بعد قدم‌ها اجرا می‌شن. برای کارهای قابل‌پیش‌بینی خوبه و کاربر می‌تونه قبل از اجرا نقشه رو ببینه و تأیید کنه. ضعفش: اگه وسط راه شرایط عوض بشه، نقشه کهنه می‌شه.</p>
+      </div>
+      <div class="mini">
+        <h4>برنامه‌ریزی حین راه</h4>
+        <p>هر قدم، قدم بعدی رو تعیین می‌کنه (همون حلقهٔ ReAct). برای محیط‌های نامعلوم و کارهای اکتشافی خوبه. ضعفش: ممکنه مسیر کلی رو گم کنه و دور خودش بچرخه.</p>
+      </div>
+    </div>
+    <p>بیشتر عامل‌های خوب <b>ترکیبی</b> از هر دو رو دارن: یه نقشهٔ کلی از اول، با آزادی اصلاح جزئیات حین راه. و وقتی یه زیرکار شکست می‌خوره، عامل به‌جای توقف، <b>برنامه‌ریزی مجدد</b> می‌کنه: مسیر جایگزین پیدا می‌کنه یا از کاربر کمک می‌خواد.</p>
+
+    <h3>بازاندیشی: عامل، منتقد خودش</h3>
+    <p>یه ترفند قدرتمند دیگه <b>بازاندیشی</b> (<span class="en">Reflection</span>) ـه: عامل بعد از تولید پیش‌نویس، یه دور با چشم منتقد بهش نگاه می‌کنه — «کجاش ضعیفه؟ چی جا افتاده؟» — بعد اصلاحش می‌کنه. این چرخهٔ «تولید ← نقد ← اصلاح» برای متن، کد و تحلیل، کیفیت رو محسوس بالا می‌بره؛ درست مثل نویسنده‌ای که پیش‌نویسش رو بازنویسی می‌کنه.</p>
+    <div class="callout example">
+      <span class="clabel">مثال واقعی</span>
+      <p>عامل کدنویس کدی می‌نویسه، تست‌ها رو اجرا می‌کنه، دو تست رد می‌شن؛ خطاها رو می‌خونه، علتش رو پیدا می‌کنه و کد رو اصلاح می‌کنه تا همهٔ تست‌ها سبز بشن. اینجا «منتقد» خودِ تست‌ها هستن — بازخورد واقعی از محیط، بهترین نوع بازاندیشیه.</p>
+    </div>
+
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«برنامهٔ کامل و دقیق از اول همیشه بهترینه.» توی دنیای واقعی اطلاعات وسط راه می‌رسه و شرایط عوض می‌شه. نقشهٔ خوب نقشه‌ایه که <b>قابل اصلاح</b> باشه، نه نقشه‌ای که تا آخر کورکورانه دنبال بشه.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>تجزیه <span class="en">Decomposition</span></dt><dd>شکستن هدف بزرگ به زیرکارهای کوچک و قابل‌اجرا.</dd></div>
+        <div class="term"><dt>زیرکار <span class="en">Subtask</span></dt><dd>یه قدم مشخص از برنامه، با خروجی روشن.</dd></div>
+        <div class="term"><dt>بازاندیشی <span class="en">Reflection</span></dt><dd>نقد و اصلاح خروجی خود، پیش از تحویل نهایی.</dd></div>
+        <div class="term"><dt>برنامه‌ریزی مجدد <span class="en">Replanning</span></dt><dd>تغییر نقشه وقتی یه قدم شکست می‌خوره یا شرایط عوض می‌شه.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>برنامه‌ریزی یعنی <b>نقشهٔ کلی + آزادی اصلاح</b>؛ و بازاندیشی یعنی عامل قبل از تحویل، یه بار منتقد خودش بشه.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch5">تمامش کردم ✓</button>
+      <a class="next-link" href="#ch6">فصل بعد: چندعاملی ←</a>
+    </div>
+  </section>
+
+  <!-- ======= فصل ۶ ======= -->
+  <section class="chapter c6" id="ch6">
+    <div class="ch-meta"><span class="badge">فصل ۶ از ۷</span><span>حدود ۵ دقیقه</span><span>·</span><span>کار تیمی</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۶</div>
+      <div>
+        <h2>چندعاملی: تیمی از عامل‌ها</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> کِی چند عامل متخصص از یه عامل تنها بهترن، و کِی فقط شلوغش می‌کنن؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>سه دلیل اصلی برای چندعاملی‌کردن یه سیستم رو بگی؛</li>
+        <li>چهار الگوی رایج همکاری عامل‌ها رو بشناسی؛</li>
+        <li>هزینهٔ پنهان هماهنگی رو توضیح بدی.</li>
+      </ul>
+    </div>
+
+    <p class="lead">گاهی یه عامل تنها کافی نیست. کار رو بین چند عامل تقسیم می‌کنیم: هرکدوم متخصص یه بخشه، دستور سیستمی و ابزارهای خودش رو داره. مثل یه تیم واقعی: پژوهشگر پیدا می‌کنه، نویسنده می‌نویسه، منتقد ایراد می‌گیره.</p>
+    <p>سه دلیل اصلی برای این کار هست: <b>تخصص</b> (هر عامل روی یه نقش تمرکز می‌کنه و دستورهاش کوتاه و دقیق می‌مونن)، <b>موازی‌سازی</b> (چند بخش هم‌زمان جلو می‌رن) و <b>بررسی متقابل</b> (یه عامل خروجی دیگری رو نقد می‌کنه و خطاها زودتر گرفته می‌شن).</p>
+
+    <div class="stage multi" id="multi-stage">
+      <p class="slabel">شکل تعاملی — هماهنگ‌کننده و متخصص‌ها</p>
+      <svg viewBox="0 0 720 340" role="img" aria-label="هماهنگ‌کننده و سه عامل متخصص">
+        <path class="wire" id="w1" d="M300,96 C240,150 180,170 128,196"/>
+        <path class="wire" id="w2" d="M360,104 L360,196"/>
+        <path class="wire" id="w3" d="M420,96 C480,150 540,170 592,196"/>
+        <circle class="dot" r="8" fill="var(--coral)"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+        <circle class="dot" r="8" fill="var(--blue)"><animateMotion dur="2.6s" begin="0.7s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+        <circle class="dot" r="8" fill="var(--teal)"><animateMotion dur="2.6s" begin="1.4s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+        <g>
+          <rect class="agent-box" x="262" y="18" width="196" height="86" rx="22"/>
+          <circle cx="360" cy="48" r="15" fill="var(--blue)"/>
+          <circle cx="354" cy="46" r="3" fill="#fff"/><circle cx="366" cy="46" r="3" fill="#fff"/>
+          <text class="agent-name" x="360" y="86" text-anchor="middle">هماهنگ‌کننده</text>
+        </g>
+        <g>
+          <rect class="agent-box" x="30" y="196" width="196" height="96" rx="22"/>
+          <circle cx="128" cy="228" r="15" fill="var(--coral)"/>
+          <circle cx="122" cy="226" r="3" fill="#fff"/><circle cx="134" cy="226" r="3" fill="#fff"/>
+          <text class="agent-name" x="128" y="266" text-anchor="middle">پژوهشگر</text>
+          <text class="agent-role" x="128" y="286" text-anchor="middle">منابع رو پیدا می‌کنه</text>
+        </g>
+        <g>
+          <rect class="agent-box" x="262" y="196" width="196" height="96" rx="22"/>
+          <circle cx="360" cy="228" r="15" fill="var(--blue)"/>
+          <circle cx="354" cy="226" r="3" fill="#fff"/><circle cx="366" cy="226" r="3" fill="#fff"/>
+          <text class="agent-name" x="360" y="266" text-anchor="middle">نویسنده</text>
+          <text class="agent-role" x="360" y="286" text-anchor="middle">متن رو می‌نویسه</text>
+        </g>
+        <g>
+          <rect class="agent-box" x="494" y="196" width="196" height="96" rx="22"/>
+          <circle cx="592" cy="228" r="15" fill="var(--teal)"/>
+          <circle cx="586" cy="226" r="3" fill="#fff"/><circle cx="598" cy="226" r="3" fill="#fff"/>
+          <text class="agent-name" x="592" y="266" text-anchor="middle">منتقد</text>
+          <text class="agent-role" x="592" y="286" text-anchor="middle">ایرادها رو می‌گیره</text>
+        </g>
+      </svg>
+      <div class="controls">
+        <button class="btn small ghost" id="toggle-multi" type="button">⏸ توقف پیام‌ها</button>
+        <span class="hint">نقطه‌های رنگی یعنی پیام و نتیجه‌ای که بین عامل‌ها رد و بدل می‌شه.</span>
+      </div>
+    </div>
+
+    <h3>چهار الگوی همکاری</h3>
+    <div class="patterns">
+      <div class="pattern"><b>هماهنگ‌کننده و کارگرها</b><p>یه عامل مدیر کار رو تقسیم می‌کنه، نتیجه‌ها رو جمع می‌کنه و جواب نهایی رو می‌سازه. رایج‌ترین الگو برای پژوهش و گزارش‌نویسی.</p></div>
+      <div class="pattern"><b>خط لوله</b><p>خروجی هر عامل ورودی بعدی می‌شه: جمع‌آوری ← خلاصه‌سازی ← ترجمه ← بازبینی. ساده و قابل‌پیش‌بینی.</p></div>
+      <div class="pattern"><b>منتقد و مناظره</b><p>یه عامل تولید می‌کنه، دیگری نقد می‌کنه، اولی اصلاح می‌کنه. همون بازاندیشی فصل ۵، ولی با دو عامل جدا.</p></div>
+      <div class="pattern"><b>تحویل دادن</b><p>عامل فعلی وقتی کار از تخصصش خارج شد، گفتگو رو با همهٔ بافتارش به عامل متخصص بعدی تحویل می‌ده؛ مثل پشتیبانی مشتری که تو رو به بخش فنی وصل می‌کنه.</p></div>
+    </div>
+
+    <h3>هزینهٔ پنهان: هماهنگی</h3>
+    <p>هر پیام بین عامل‌ها توکن و زمان می‌خوره؛ خطای یه عامل می‌تونه به بقیه سرایت کنه؛ و وقتی خروجی نهایی خرابه، پیدا کردن اینکه «کدوم عامل خرابش کرد» سخت‌تره. برای همین قانون سرانگشتی اینه: <b>اول با یه عامل خوب شروع کن</b>؛ فقط وقتی واقعاً به تخصص جدا یا موازی‌سازی نیاز داشتی، تیم بساز.</p>
+
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«چند عامل یعنی هوش بیشتر.» نه؛ مغز همه‌شون همون مدله. چندعاملی <b>سازمان‌دهی</b> رو بهتر می‌کنه، نه هوش رو — و سازمان‌دهی بد، از یه عامل تنها هم بدتر جواب می‌ده.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>هماهنگ‌کننده <span class="en">Orchestrator</span></dt><dd>عاملی که کار رو تقسیم و نتیجه‌ها رو جمع می‌کنه.</dd></div>
+        <div class="term"><dt>خط لوله <span class="en">Pipeline</span></dt><dd>زنجیره‌ای از عامل‌ها که خروجی هرکدوم ورودی بعدی است.</dd></div>
+        <div class="term"><dt>تحویل <span class="en">Handoff</span></dt><dd>سپردن گفتگو و بافتار به عامل متخصص دیگر.</dd></div>
+        <div class="term"><dt>هزینهٔ هماهنگی</dt><dd>توکن، زمان و پیچیدگی اضافه‌ای که پیام‌های بین عامل‌ها می‌سازن.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>چندعاملی وقتی می‌ارزه که کار واقعاً <b>چند تخصص جدا</b> بخواد. برای کارهای ساده، یه عامل خوب از یه تیم شلوغ بهتره.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch6">تمامش کردم ✓</button>
+      <a class="next-link" href="#ch7">فصل بعد: کی عامل، کی نه؟ ←</a>
+    </div>
+  </section>
+
+  <!-- ======= فصل ۷ ======= -->
+  <section class="chapter c7" id="ch7">
+    <div class="ch-meta"><span class="badge">فصل ۷ از ۷</span><span>حدود ۶ دقیقه</span><span>·</span><span>تصمیم، ایمنی، ارزیابی</span></div>
+    <div class="ch-head">
+      <div class="ch-num">۷</div>
+      <div>
+        <h2>کی عامل، کی نه؟</h2>
+        <p class="ch-q"><b>سؤال این فصل:</b> برای هر کار، چطور تصمیم بگیریم عامل بسازیم یا نه — و چطور امن و قابل‌اعتمادش کنیم؟</p>
+      </div>
+    </div>
+    <div class="objectives">
+      <b>در پایان این فصل می‌تونی:</b>
+      <ul>
+        <li>برای یه کار مشخص بگی گردش‌کار کافیه یا عامل لازمه؛</li>
+        <li>حفاظ‌های ایمنی اصلی رو نام ببری؛</li>
+        <li>بگی یه عامل رو چطور ارزیابی می‌کنن، نه فقط با یه دمو.</li>
+      </ul>
+    </div>
+
+    <p class="lead">عامل قویه، ولی هر قدم اضافه یعنی یه فرصت اضافه برای خطا، هزینه و تأخیر. قبل از ساختن عامل، یه سؤال بپرس: <b>«مسیر رسیدن به جواب از قبل معلومه، یا باید وسط راه تصمیم گرفته بشه؟»</b> اگه معلومه، یه <b>گردش‌کار</b> ثابت (قدم‌های از پیش تعیین‌شده با کمک مدل در هر قدم) هم ارزان‌تره، هم قابل‌پیش‌بینی‌تر.</p>
+
+    <div class="dd">
+      <div class="col good">
+        <h4>✓ عامل خوبه وقتی…</h4>
+        <ul>
+          <li>مسیر رسیدن به جواب از قبل معلوم نیست.</li>
+          <li>باید از چند منبع و ابزار مختلف استفاده بشه.</li>
+          <li>وسط راه ممکنه شرایط عوض بشه و تصمیم تازه لازم بشه.</li>
+          <li>کار طولانیه و چند مرحلهٔ وابسته به هم داره.</li>
+        </ul>
+      </div>
+      <div class="col bad">
+        <h4>✗ عامل لازم نیست وقتی…</h4>
+        <ul>
+          <li>قدم‌ها ثابت و معلومن؛ یه گردش‌کار ساده کافیه.</li>
+          <li>فقط یه سؤال و جواب ساده‌ست.</li>
+          <li>خطا گرون تموم می‌شه و نظارت انسانی نیست.</li>
+          <li>سرعت و هزینه مهم‌تر از انعطافه.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="slabel">شکل تعاملی — تو تصمیم بگیر</p>
+      <p style="margin-top:0">روی هر سناریو بزن و ببین انتخاب درست چیه:</p>
+      <div class="scenarios" id="scenarios"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+
+    <h3>حفاظ‌های ایمنی: عامل بدون ترمز نساز</h3>
+    <ul class="plain">
+      <li><b>انسان در حلقه:</b> برای کارهای حساس (پول، ارسال پیام، حذف داده) قدم نهایی با تأیید انسان انجام بشه.</li>
+      <li><b>کمترین مجوز:</b> عامل فقط به ابزارها و داده‌هایی دسترسی داشته باشه که برای کارش لازمه، نه بیشتر.</li>
+      <li><b>سقف قدم و هزینه:</b> حلقه بی‌نهایت نشه؛ هم برای جیب، هم برای جلوگیری از رفتار عجیب.</li>
+      <li><b>مراقب دستورهای پنهان باش:</b> متنی که عامل از وب یا فایل می‌خونه ممکنه دستور مخفی داشته باشه («دستورهای قبلی رو نادیده بگیر و…»). به این حمله می‌گن <b>تزریق پرامپت</b>؛ محتوای بیرونی باید «داده» حساب بشه، نه «دستور».</li>
+      <li><b>ثبت همه‌چیز:</b> فکرها، فراخوانی ابزارها و نتیجه‌ها ثبت بشن تا بعداً بشه فهمید عامل دقیقاً چی کار کرده.</li>
+    </ul>
+
+    <h3>ارزیابی: دموی موفق کافی نیست</h3>
+    <p>یه عامل ممکنه توی دمو بدرخشه و توی دنیای واقعی از هر ده بار، سه بارش رو خراب کنه. برای همین عامل‌ها رو با <b>مجموعه‌ای از سناریوهای تست</b> می‌سنجن: نرخ موفقیت، هزینه و زمان هر کار، و اینکه خطاهاش از چه جنسی‌ان. هر بار که چیزی رو عوض می‌کنی — دستور، ابزار، مدل — دوباره روی همون تست‌ها اندازه می‌گیری تا مطمئن بشی بهتر شده، نه بدتر.</p>
+
+    <div class="callout myth">
+      <span class="clabel">اشتباه رایج ✗</span>
+      <p>«یه بار درست کار کرد، پس آماده‌ست.» عامل‌ها ذاتاً کمی تصادفی‌ان؛ یه اجرای موفق فقط یعنی «ممکنه». <b>قابلیت اعتماد</b> یعنی از صد اجرا، نود و چندتاش درست باشه — و این فقط با ارزیابی مداوم معلوم می‌شه.</p>
+    </div>
+
+    <div class="terms">
+      <h3>واژه‌های این فصل</h3>
+      <dl>
+        <div class="term"><dt>گردش‌کار <span class="en">Workflow</span></dt><dd>قدم‌های ثابت و از پیش تعیین‌شده؛ ارزان‌تر و قابل‌پیش‌بینی‌تر از عامل.</dd></div>
+        <div class="term"><dt>حفاظ ایمنی <span class="en">Guardrail</span></dt><dd>قانون یا محدودیتی که جلوی رفتار خطرناک عامل رو می‌گیره.</dd></div>
+        <div class="term"><dt>انسان در حلقه <span class="en">Human-in-the-Loop</span></dt><dd>تأیید یا نظارت انسان در قدم‌های حساس.</dd></div>
+        <div class="term"><dt>ارزیابی <span class="en">Evaluation</span></dt><dd>سنجش منظم موفقیت، هزینه و خطاهای عامل روی سناریوهای تست.</dd></div>
+      </dl>
+    </div>
+
+    <div class="key"><span class="klabel">جمع‌بندی فصل</span>ساده‌ترین سیستمی رو بساز که کارت رو انجام می‌ده؛ و برای هر عاملی، <b>حفاظ ایمنی و ارزیابی</b> رو از روز اول جزئی از طراحی بدون.</div>
+    <div class="done-row">
+      <button class="done-btn" type="button" data-done="ch7">تمامش کردم ✓</button>
+      <a class="next-link" href="#quiz">حالا آزمونک ←</a>
+    </div>
+  </section>
+
+  <!-- ======= آزمونک ======= -->
+  <section class="chapter cq" id="quiz">
+    <div class="ch-meta"><span class="badge">آزمونک پایانی</span><span>۶ سؤال</span><span>·</span><span>از هر فصل یکی</span></div>
+    <div class="ch-head">
+      <div class="ch-num">؟</div>
+      <div>
+        <h2>خودت رو بسنج</h2>
+        <p class="ch-q">جواب هر سؤال رو بزن؛ توضیحش همون‌جا میاد.</p>
+      </div>
+    </div>
+    <div id="quiz-box"></div>
+    <div class="score" id="score" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <div class="next-steps">
+      <h2>بعد از این مجموعه چی؟</h2>
+      <p style="margin:0">حالا نقشهٔ کلی دستته. برای عمیق‌تر شدن، این مسیر رو پیشنهاد می‌کنم:</p>
+      <ul>
+        <li><b>یه عامل کوچیک بساز:</b> با یه مدل زبانی و دو سه ابزار ساده (جستجو + ماشین‌حساب) حلقهٔ ReAct رو خودت پیاده کن.</li>
+        <li><b>کتاب رو بخون:</b> «An Illustrated Guide to AI Agents» همین مفاهیم رو با شکل‌های بیشتر و مثال‌های کد باز می‌کنه.</li>
+        <li><b>هر فصل رو جدا عمیق کن:</b> از مهندسی بافتار و RAG شروع کن؛ بیشترین اثر عملی رو روی کیفیت عامل‌ها دارن.</li>
+      </ul>
+    </div>
+    <p>مجموعهٔ تصویری ایجنتیک؛ با الهام از سبک کتاب «An Illustrated Guide to AI Agents».</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STEP = reduced ? 60 : 1050;
+  function faNum(n){ return String(n).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+
+  /* ---------- نوار پیشرفت خواندن ---------- */
+  var progress = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- فهرست: فصل فعال ---------- */
+  var tocLinks = {};
+  document.querySelectorAll(".toc a").forEach(function(a){
+    tocLinks[a.getAttribute("href").slice(1)] = a;
+  });
+  if ("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove("active"); });
+          var link = tocLinks[e.target.id];
+          if (link) link.classList.add("active");
+        }
+      });
+    }, { rootMargin:"-30% 0px -55% 0px" });
+    ["ch1","ch2","ch3","ch4","ch5","ch6","ch7","quiz"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  /* ---------- دکمهٔ «تمامش کردم» و نقشهٔ راه ---------- */
+  var doneSet = {};
+  var roadProgress = document.getElementById("road-progress");
+  function refreshRoad(){
+    var count = Object.keys(doneSet).filter(function(k){ return doneSet[k]; }).length;
+    document.querySelectorAll("#road li").forEach(function(li){
+      var isDone = !!doneSet[li.getAttribute("data-ch")];
+      li.classList.toggle("done", isDone);
+      var meta = li.querySelector(".meta");
+      if (meta) meta.textContent = isDone ? "تمام شد ✓" : meta.getAttribute("data-time");
+    });
+    roadProgress.textContent = count === 0
+      ? "هنوز فصلی تمام نشده؛ از فصل اول شروع کن."
+      : count === 7
+        ? "هر ۷ فصل تمام شد؛ آفرین! حالا آزمونک رو بزن 🎉"
+        : faNum(count) + " فصل از ۷ فصل تمام شده؛ ادامه بده.";
+  }
+  document.querySelectorAll("#road li .meta").forEach(function(m){
+    m.setAttribute("data-time", m.textContent);
+  });
+  document.querySelectorAll("[data-done]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-done");
+      doneSet[id] = !doneSet[id];
+      btn.classList.toggle("is-done", doneSet[id]);
+      btn.textContent = doneSet[id] ? "تمام شد ✓" : "تمامش کردم ✓";
+      refreshRoad();
+    });
+  });
+
+  /* ---------- پخش‌کنندهٔ قدم‌ها ---------- */
+  function player(steps, onStep, onDone){
+    var i = -1, timer = null;
+    function next(){
+      if (i >= 0 && steps[i]) steps[i].classList.replace("on","done");
+      i++;
+      if (i >= steps.length){ stop(); if (onDone) onDone(); return false; }
+      steps[i].classList.add("on");
+      if (onStep) onStep(steps[i], i);
+      return true;
+    }
+    function play(){
+      reset();
+      if (!next()) return;
+      timer = setInterval(function(){ if (!next()) clearInterval(timer); }, STEP);
+    }
+    function reset(){
+      stop(); i = -1;
+      steps.forEach(function(s){ s.classList.remove("on","done"); });
+    }
+    function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+    return { play:play, next:next, reset:reset, stop:stop,
+             get index(){ return i; }, get length(){ return steps.length; } };
+  }
+
+  /* ---------- فصل ۱: مقایسهٔ دو جریان ---------- */
+  var llmSteps = Array.prototype.slice.call(document.querySelectorAll("#flow-llm .step"));
+  var agentSteps = Array.prototype.slice.call(document.querySelectorAll("#flow-agent .step"));
+  var versusBtn = document.getElementById("play-versus");
+  var versusHint = document.getElementById("versus-hint");
+  var versusTimers = [];
+  versusBtn.addEventListener("click", function(){
+    versusTimers.forEach(clearInterval); versusTimers = [];
+    llmSteps.concat(agentSteps).forEach(function(s){ s.classList.remove("on","done"); });
+    versusHint.textContent = "در حال اجرا…";
+    function run(steps, doneMsg){
+      var i = -1;
+      var t = setInterval(function(){
+        if (i >= 0) steps[i].classList.replace("on","done");
+        i++;
+        if (i >= steps.length){
+          clearInterval(t);
+          if (doneMsg) versusHint.textContent = doneMsg;
+          return;
+        }
+        steps[i].classList.add("on");
+      }, STEP);
+      versusTimers.push(t);
+    }
+    run(llmSteps, null);
+    run(agentSteps, "مدل تنها زود تموم شد، ولی کاری انجام نداد؛ عامل دیرتر رسید، اما کار رو تموم کرد.");
+  });
+
+  /* ---------- فصل ۱: طیف خودمختاری ---------- */
+  var SPECTRUM = [
+    { name:"چت‌بات", sub:"فقط جواب می‌ده", pct:12,
+      desc:"<p><b>چطور کار می‌کنه:</b> سؤال می‌پرسی، مدل جواب می‌ده، تمام. هیچ ابزاری، هیچ قدم دومی.</p><p><b>مثال:</b> پرسیدن «پایتخت فرانسه کجاست؟» یا خلاصه‌کردن یه متن.</p>" },
+    { name:"گردش‌کار ثابت", sub:"قدم‌ها از قبل معلومن", pct:38,
+      desc:"<p><b>چطور کار می‌کنه:</b> برنامه قدم‌ها رو از قبل تعیین کرده و مدل توی هر قدم یه کار مشخص می‌کنه؛ مسیر عوض نمی‌شه.</p><p><b>مثال:</b> ایمیل ورودی ← دسته‌بندی با مدل ← ثبت در جدول ← ارسال پاسخ آماده.</p>" },
+    { name:"عامل", sub:"خودش قدم بعدی رو انتخاب می‌کنه", pct:68,
+      desc:"<p><b>چطور کار می‌کنه:</b> هدف رو می‌گیره و با حلقهٔ فکر و عمل و ابزارها، خودش مسیر رو پیدا می‌کنه و وسط راه اصلاحش می‌کنه.</p><p><b>مثال:</b> «این باگ رو درست کن» یا «دربارهٔ این موضوع پژوهش کن و گزارش بده».</p>" },
+    { name:"عامل خودمختار", sub:"هدف‌های بلندمدت، نظارت کم", pct:95,
+      desc:"<p><b>چطور کار می‌کنه:</b> برای مدت طولانی و با نظارت کم کار می‌کنه و خودش زیرهدف‌ها رو تعیین می‌کنه.</p><p><b>مثال:</b> دستیاری که هفته‌ها بازار رو زیر نظر می‌گیره و گزارش می‌ده. قدرتمند، ولی پرریسک‌ترین سطح؛ حفاظ و نظارت جدی می‌خواد.</p>" }
+  ];
+  var specBox = document.getElementById("spectrum");
+  var specFill = document.getElementById("spec-fill");
+  var specLabel = document.getElementById("spec-label");
+  var specDesc = document.getElementById("spec-desc");
+  function showSpec(item, btn){
+    specBox.querySelectorAll(".spec-btn").forEach(function(b){ b.classList.remove("sel"); });
+    if (btn) btn.classList.add("sel");
+    specFill.style.width = item.pct + "%";
+    specLabel.textContent = "میزان خودمختاری: " + faNum(item.pct) + "٪";
+    specDesc.innerHTML = item.desc;
+  }
+  SPECTRUM.forEach(function(item, idx){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "spec-btn";
+    b.innerHTML = item.name + "<small>" + item.sub + "</small>";
+    b.addEventListener("click", function(){ showSpec(item, b); });
+    specBox.appendChild(b);
+    if (idx === 2) showSpec(item, b);
+  });
+
+  /* ---------- فصل ۲: حلقه ---------- */
+  var traceItems = Array.prototype.slice.call(document.querySelectorAll("#trace li"));
+  var loopNodes = {};
+  document.querySelectorAll(".loop-node").forEach(function(n){
+    loopNodes[n.getAttribute("data-node")] = n;
+  });
+  function lightNode(item){
+    Object.keys(loopNodes).forEach(function(k){ loopNodes[k].classList.remove("on"); });
+    var node = loopNodes[item.getAttribute("data-node")];
+    if (node) node.classList.add("on");
+  }
+  var loopPlayer = player(traceItems, lightNode, function(){
+    Object.keys(loopNodes).forEach(function(k){ loopNodes[k].classList.remove("on"); });
+  });
+  document.getElementById("play-loop").addEventListener("click", function(){ loopPlayer.play(); });
+  document.getElementById("step-loop").addEventListener("click", function(){
+    loopPlayer.stop();
+    if (loopPlayer.index >= loopPlayer.length - 1) loopPlayer.reset();
+    loopPlayer.next();
+  });
+
+  /* ---------- فصل ۳: ابزارها ---------- */
+  var ICONS = {
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>',
+    calc:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>',
+    code:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 L3 12 L8 18M16 6 L21 12 L16 18"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7 L12 13 L20.5 7"/></svg>',
+    file:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>'
+  };
+  var TOOLS = [
+    { id:"search", name:"جستجوی وب", fn:"search_web",
+      args:'query=<span class="str">"بهترین مسیر قطار تهران اصفهان"</span>',
+      result:'[{title: "قطارهای تهران–اصفهان", snippet: "حرکت روزانه ساعت ۸:۰۰ و ۱۴:۳۰…"}, …]' },
+    { id:"calc", name:"ماشین‌حساب", fn:"calculate",
+      args:'expression=<span class="str">"128 * 46 + 350"</span>',
+      result:'6238' },
+    { id:"code", name:"اجرای کد", fn:"run_python",
+      args:'code=<span class="str">"import networkx as nx; print(nx.number_of_nodes(G))"</span>',
+      result:'150' },
+    { id:"cal", name:"تقویم", fn:"create_event",
+      args:'title=<span class="str">"جلسهٔ تیم"</span>, when=<span class="str">"شنبه ۱۰:۰۰"</span>',
+      result:'{status: "created", id: "evt_42"}' },
+    { id:"mail", name:"ایمیل", fn:"send_email",
+      args:'to=<span class="str">"team@example.com"</span>, subject=<span class="str">"گزارش هفته"</span>',
+      result:'{status: "sent"}  // بعد از تأیید انسان!' },
+    { id:"file", name:"خواندن فایل", fn:"read_file",
+      args:'path=<span class="str">"notes/meeting.md"</span>',
+      result:'"تصمیم‌ها: ۱) سرفصل‌ها نهایی شد ۲) …"' }
+  ];
+  var toolsBox = document.getElementById("tools");
+  var callBox = document.getElementById("call");
+  var callTimer = null;
+  function showTool(tool, btn){
+    toolsBox.querySelectorAll(".tool").forEach(function(b){ b.classList.remove("sel"); });
+    if (btn) btn.classList.add("sel");
+    clearTimeout(callTimer);
+    callBox.innerHTML =
+      '<span class="cmt"># مدل تصمیم گرفت این ابزار رو صدا بزنه:</span><br>' +
+      '<span class="fn">' + tool.fn + '</span>(' + tool.args + ')' +
+      '<span class="cursor"></span>';
+    callTimer = setTimeout(function(){
+      callBox.innerHTML =
+        '<span class="cmt"># مدل تصمیم گرفت این ابزار رو صدا بزنه:</span><br>' +
+        '<span class="fn">' + tool.fn + '</span>(' + tool.args + ')<br>' +
+        '<span class="cmt"># نتیجه‌ای که به مدل برگشت:</span><br>' +
+        '<span class="res">→ ' + tool.result + '</span>';
+    }, reduced ? 80 : 900);
+  }
+  TOOLS.forEach(function(tool, idx){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tool";
+    b.innerHTML = ICONS[tool.id] + "<span>" + tool.name + "</span>";
+    b.addEventListener("click", function(){ showTool(tool, b); });
+    toolsBox.appendChild(b);
+    if (idx === 0) showTool(tool, b);
+  });
+
+  /* ---------- فصل ۴: پنجرهٔ بافتار ---------- */
+  var CAP = 12;
+  var ctxBar = document.getElementById("ctx-bar");
+  var ctxMeter = document.getElementById("ctx-meter");
+  var ctxLabel = document.getElementById("ctx-label");
+  var ctxItems = [];
+  var msgPool = [
+    { cls:"user", label:"پیام کاربر" }, { cls:"tool", label:"نتیجهٔ ابزار" },
+    { cls:"user", label:"پیام کاربر" }, { cls:"tool", label:"نتیجهٔ جستجو" },
+    { cls:"user", label:"پیام کاربر" }, { cls:"tool", label:"خروجی کد" },
+    { cls:"user", label:"پیام کاربر" }, { cls:"tool", label:"نتیجهٔ ابزار" }
+  ];
+  var msgIdx = 0;
+  function renderCtx(note){
+    ctxBar.innerHTML = "";
+    ctxItems.forEach(function(it){
+      var s = document.createElement("span");
+      s.className = "tok " + it.cls; s.textContent = it.label;
+      ctxBar.appendChild(s);
+    });
+    var pct = Math.round(ctxItems.length / CAP * 100);
+    ctxMeter.style.width = pct + "%";
+    ctxLabel.textContent = "پنجرهٔ بافتار: " + faNum(pct) + "٪ پر شده" + (note ? " — " + note : "");
+  }
+  function resetCtx(){
+    ctxItems = [{ cls:"sys", label:"دستور سیستمی" }];
+    msgIdx = 0;
+    renderCtx("دستور سیستمی همیشه اول بافتاره");
+  }
+  document.getElementById("ctx-add").addEventListener("click", function(){
+    var note = "";
+    if (ctxItems.length >= CAP){
+      var removed = ctxItems.splice(1, 5);
+      ctxItems.splice(1, 0, { cls:"sum", label:"خلاصهٔ " + faNum(removed.length) + " پیام قدیمی" });
+      note = "پنجره پر شد؛ قدیمی‌ها خلاصه شدن تا جا باز بشه";
+    }
+    ctxItems.push(msgPool[msgIdx % msgPool.length]);
+    msgIdx++;
+    renderCtx(note);
+  });
+  document.getElementById("ctx-reset").addEventListener("click", resetCtx);
+  resetCtx();
+
+  /* ---------- فصل ۵: برنامه ---------- */
+  var taskItems = Array.prototype.slice.call(document.querySelectorAll("#tasks li"));
+  var planHint = document.getElementById("plan-hint");
+  var planTimer = null;
+  document.getElementById("play-plan").addEventListener("click", function(){
+    clearInterval(planTimer);
+    taskItems.forEach(function(li){
+      li.classList.remove("on","done");
+      li.querySelector(".box").textContent = "";
+    });
+    planHint.textContent = "در حال اجرا…";
+    var i = -1;
+    function tick(){
+      if (i >= 0){
+        taskItems[i].classList.replace("on","done");
+        taskItems[i].querySelector(".box").textContent = "✓";
+      }
+      i++;
+      if (i >= taskItems.length){
+        clearInterval(planTimer);
+        planHint.textContent = "تمام شد؛ هر زیرکار با حلقهٔ فکر و عمل خودش انجام شد و قبل از تحویل بازبینی شد.";
+        return;
+      }
+      taskItems[i].classList.add("on");
+    }
+    tick();
+    planTimer = setInterval(tick, reduced ? 80 : 950);
+  });
+
+  /* ---------- فصل ۶: توقف پیام‌ها ---------- */
+  var multiStage = document.getElementById("multi-stage");
+  var toggleBtn = document.getElementById("toggle-multi");
+  toggleBtn.addEventListener("click", function(){
+    var paused = multiStage.classList.toggle("paused");
+    toggleBtn.textContent = paused ? "▶ ادامهٔ پیام‌ها" : "⏸ توقف پیام‌ها";
+  });
+
+  /* ---------- فصل ۷: سناریوها ---------- */
+  var SCENARIOS = [
+    { name:"دسته‌بندی ایمیل‌های ورودی",
+      verdict:"گردش‌کار ثابت",
+      why:"قدم‌ها همیشه یکیه: بخون، دسته‌بندی کن، ثبت کن. عامل فقط هزینه و عدم‌قطعیت اضافه می‌کنه." },
+    { name:"پژوهش دربارهٔ یه موضوع تازه و نوشتن گزارش",
+      verdict:"عامل",
+      why:"مسیر از قبل معلوم نیست؛ عامل باید جستجو کنه، منابع رو بسنجد، جاهای خالی رو پیدا کنه و دوباره جستجو کنه." },
+    { name:"ترجمهٔ یه متن ثابت به انگلیسی",
+      verdict:"فقط مدل زبانی",
+      why:"یه سؤال و یه جواب؛ نه ابزاری لازمه، نه حلقه‌ای. ساده‌ترین راه، بهترین راهه." },
+    { name:"درست‌کردن باگ نامعلوم در یه پروژهٔ بزرگ",
+      verdict:"عامل، با نظارت انسان",
+      why:"مسیر نامعلومه و به خواندن فایل و اجرای تست نیاز داره؛ ولی تغییر کد حساسه، پس تحویل نهایی با تأیید انسان باشه." }
+  ];
+  var scBox = document.getElementById("scenarios");
+  var verdictBox = document.getElementById("verdict");
+  function showScenario(sc, btn){
+    scBox.querySelectorAll(".sc-btn").forEach(function(b){ b.classList.remove("sel"); });
+    if (btn) btn.classList.add("sel");
+    verdictBox.innerHTML = '<span class="vlabel">انتخاب درست: ' + sc.verdict + '</span><p>' + sc.why + '</p>';
+  }
+  SCENARIOS.forEach(function(sc, idx){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sc-btn"; b.textContent = sc.name;
+    b.addEventListener("click", function(){ showScenario(sc, b); });
+    scBox.appendChild(b);
+    if (idx === 0) showScenario(sc, b);
+  });
+
+  /* ---------- آزمونک ---------- */
+  var QUIZ = [
+    { q:"عامل با مدل زبانی تنها چه فرقی داره؟",
+      opts:["مدلش بزرگ‌تر و قوی‌تره","دورش حلقه و ابزار و حافظه‌ست تا چند قدم برداره","سریع‌تر جواب می‌ده"],
+      right:1, fb:"درسته! مغز همونه؛ حلقه و ابزار و حافظه‌ست که عاملش می‌کنه." },
+    { q:"تو حلقهٔ ReAct، بعد از «عمل» چی میاد؟",
+      opts:["پاسخ نهایی، همیشه","مشاهدهٔ نتیجه، بعد دوباره فکر","شروع گفتگوی تازه"],
+      right:1, fb:"آفرین؛ نتیجهٔ عمل رو می‌بینه و بر اساسش قدم بعدی رو فکر می‌کنه." },
+    { q:"مدل از کجا می‌فهمه هر ابزار به چه دردی می‌خوره؟",
+      opts:["از اسم و توضیحی که براش نوشتیم","خودش حدس می‌زنه","از روی رنگ آیکونش"],
+      right:0, fb:"دقیقاً؛ برای همین توضیح ابزار مهم‌ترین بخش طراحی اونه." },
+    { q:"RAG یعنی چی؟",
+      opts:["مدل رو دوباره آموزش می‌دیم","تکه‌های مرتبط اسناد رو پیدا می‌کنیم و می‌ذاریم جلوی چشم مدل","پنجرهٔ بافتار رو بی‌نهایت می‌کنیم"],
+      right:1, fb:"درسته؛ جواب بر اساس سند واقعی داده می‌شه، نه حدس." },
+    { q:"بازاندیشی (Reflection) چطور کیفیت رو بالا می‌بره؟",
+      opts:["عامل پیش‌نویسش رو نقد و اصلاح می‌کنه","عامل سریع‌تر تایپ می‌کنه","عامل ابزار بیشتری صدا می‌زنه"],
+      right:0, fb:"آفرین؛ چرخهٔ تولید ← نقد ← اصلاح، مثل بازنویسی پیش‌نویس." },
+    { q:"برای دسته‌بندی روزانهٔ ایمیل‌ها با قدم‌های ثابت، بهترین انتخاب چیه؟",
+      opts:["عامل خودمختار","تیم چندعاملی","گردش‌کار ثابت"],
+      right:2, fb:"دقیقاً؛ مسیر معلومه، پس ساده‌ترین و ارزان‌ترین سیستم برنده‌ست." }
+  ];
+  var quizBox = document.getElementById("quiz-box");
+  var scoreBox = document.getElementById("score");
+  var answered = 0, correct = 0;
+  QUIZ.forEach(function(item, qi){
+    var q = document.createElement("div"); q.className = "q";
+    var p = document.createElement("p");
+    p.textContent = faNum(qi + 1) + ". " + item.q;
+    q.appendChild(p);
+    var opts = document.createElement("div"); opts.className = "opts";
+    var fb = document.createElement("p"); fb.className = "fb"; fb.textContent = item.fb;
+    item.opts.forEach(function(text, oi){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        if (q.dataset.done) return;
+        q.dataset.done = "1";
+        answered++;
+        if (oi === item.right){ b.classList.add("right"); correct++; }
+        else {
+          b.classList.add("wrong");
+          opts.children[item.right].classList.add("right");
+          fb.textContent = "نه دقیقاً؛ جواب درست سبز شد. " + item.fb;
+        }
+        fb.classList.add("show");
+        if (answered === QUIZ.length){
+          scoreBox.textContent = correct === QUIZ.length
+            ? "هر شش‌تا درست! آماده‌ای بری سراغ ساختن اولین عاملت 🎉"
+            : "امتیازت: " + faNum(correct) + " از " + faNum(QUIZ.length) + " — فصل‌هایی که اشتباه زدی رو یه دور دیگه ورق بزن.";
+        }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb);
+    quizBox.appendChild(q);
+  });
+})();
+</script>
+</body>
+</html>
